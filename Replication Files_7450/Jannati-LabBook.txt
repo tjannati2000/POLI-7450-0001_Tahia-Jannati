@@ -1,0 +1,64 @@
+﻿Constitutional Environmental Rights and Public Willingness to Pay for Environmental Protection
+------------------------------------------------------------------------------------------
+Tahia Afra Jannati
+------------------------------------------------------------------------------------------
+General Timeline
+------------------------------------------------------------------------------------------
+September–October 2026
+------------------------------------------------------------------------------------------
+* Initially had this idea about the connection between environmental politics and public opinion. In October, I met with Professor Fred S. and Professor Fred B. about research questions. Once we had finished reading the material from Comparative Public Opinion syllabus I began developing the idea further. Then I had a discussion with my professors and came up with the final research questions and the hypotheses i want to test. 
+* Began to read literature about policy feedback and legal recognition of rights and environmental attitudes both from the syllabus and outside of it. I had thought about whether or not a right in the constitution makes people think differently or if countries with more environmentally oriented attitudes are more likely to have such rights in their constitutions.
+* Examined the data sets available and chose ISSP Environment IV and the Comparative Constitutions Project.
+* Searched through my Advanced Methodology materials to work out the models. Mostly used the workshop do-files comp06ologit.do and comp14mlm.do for ordered logit and multilevel models.
+------------------------------------------------------------------------------------------
+November 2026
+* Started downloading the data, including V-Dem and other control variable datasets. Also started working on the variables and figuring out how to combine the different datasets.
+------------------------------------------------------------------------------------------
+December 2026
+* Finished collecting data from World Bank and ND-GAIN in early December. Cleaned and merged everything and ran the analysis.
+* The results were not what I expected. The coefficient for constitutional environmental rights was negative, and it was not statistically significant in the multilevel models after adding all the controls.
+* Went back to the tables and figures, fixed some overlapping labels, and decided to remove Table 3.
+* Split the do-file into two files for the replication package. No changes to the analysis. Also prepared the README and lab book.
+------------------------------------------------------------------------------------------
+Data Sources
+I used six datasets. ISSP Environment IV 2020 is my main dataset, with 44,100 respondents in 28 countries. My DVs are willingness to pay much higher prices (v26) and much higher taxes (v27) for environmental protection.
+* ISSP Environment IV 2020, Version 2.0.0: survey responses and individual controls. https://doi.org/10.4232/1.14153
+* Comparative Constitutions Project (CCP), v5: constitutional environmental rights (envref_3).
+* V-Dem Country-Year v16: electoral democracy index.
+* World Bank: GDP per capita (PPP) and poverty headcount ratio.
+* ND-GAIN: climate vulnerability.
+Download links and dates are in the README file.
+------------------------------------------------------------------------------------------
+Data Cleaning and Transformations
+Dependent Variables
+* ISSP originally codes both questions from 1 = very willing to 5 = very unwilling. I reversed the coding because I wanted higher values to mean greater willingness to pay. Checked the old and new variables using cross-tabulations.
+------------------------------------------------------------------------------------------
+Independent Variable
+* Used the CCP data for the constitution in force in 2020. Created env_right, coded 1 if the country has an explicit constitutional environmental right and 0 otherwise. 13 countries have the right and 15 do not.
+------------------------------------------------------------------------------------------
+Controls
+* Set invalid responses for age, sex, and education to missing. Recoded sex as a binary variable (male = 1).
+* Income was a little more complicated. ISSP has separate household income variables for different countries, so I combined them and created a within-country income rank from 0 to 1. I didn't want to compare the actual income amounts across countries.
+* Kept only 2020 from V-Dem and ND-GAIN.
+* World Bank files had extra rows at the top that needed to be removed. Some countries were also missing values for 2020, so I used their latest available observation from 2010–2020 for GDP and poverty. Used log GDP because the original variable was very skewed.
+------------------------------------------------------------------------------------------
+Merging
+* Different country codes were used for the datasets. There were two-letter codes used for ISSP, ISO3 codes for the World Bank and country names for the CCP. I made a crosswalk for the 28 countries to merge them.
+* Applied many-to-one merges to enrich the ISSP respondents with country data. The number of respondents who matched Crosswalk and CCP is equal to the total number of respondents.
+* Created a numeric country ID for the random intercept.
+* World Bank and ND-GAIN data were missing in Taiwan, while poverty was missing from New Zealand. These were also included in the primary data set, but were not included in models with all controls.
+* Final merged data: 44,100 respondents, 28 countries.
+------------------------------------------------------------------------------------------
+Modeling Choices
+* I used ordered logit because both the dependent variables had five ordered responses. I also employed multilevel models with country random intercepts because the respondents are nested within countries. Checked ICC to see how much variation was between countries.
+* If I used country fixed effects, then the country dummies would contain env_right since this is not something that changes within a country.
+* Computed the model for each of the two DVs. Only env_right (28 countries) is included in model 1. Model 2 includes age, male, education, income rank, log GDP, poverty, democracy and climate vulnerability (26 countries).
+* Sample sizes:
+Prices: M1 = 42,742; M2 = 30,529. Taxes: M1 = 42,503; M2 = 30,381.
+* I also wanted to demonstrate the different likelihood of each answer, depending on whether a country has the right or not. Calculated predicted probabilities and first differences in percentage points, with the other variables at their means. For this part, used the ordered logit, with standard errors clustered by country.
+* Checked the parallel regression assumption by comparing the ordered logit with four binary logits (responses above 1, 2, 3, and 4).
+* In addition, multilevel linear models were used to test the five-point scales as numeric to determine if this changed the results (Table 6).
+------------------------------------------------------------------------------------------
+Tables and Figures
+* Prepared descriptive statistics, regression tables, predicted probabilities, first differences, and country comparisons.
+* Tables 1, 2, 4, 5, and 6 and Figures 1–4. Dropped Table 3.
